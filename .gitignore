@@ -1,4 +1,7 @@
 ml/reports
-app/engine/models
+ai-service/app/engine/models/rf_model.joblib
 data/
+ai-service/ml/reports/
+ai-service/ml/__pycache__/
+
 
