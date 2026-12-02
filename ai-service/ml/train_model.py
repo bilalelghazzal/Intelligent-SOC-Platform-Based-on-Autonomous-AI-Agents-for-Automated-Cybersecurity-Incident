@@ -1,7 +1,7 @@
 """
 ai-service/ml/train_model.py   (version 2)
 
-Entraîne le modèle d'Engine (Random Forest multi-classes sur label_family).
+Entraîne le modèle d'Engine (Random Forest multi-classes sur label_family, 15 features).
   - Prédit la famille de trafic : BENIGN, DoS, DDoS, PortScan, BruteForce, WebAttack, ...
   - Le score d'attaque d'Engine = (1 - P(BENIGN)) * 100
   - falsePositive = score < seuil
@@ -18,7 +18,7 @@ Sorties : app/engine/models/rf_model.joblib        (modèle + features + classes
           ml/reports/metrics.txt, confusion_matrix.csv, feature_importance.csv
 
 Usage   : python train_model.py [--cap 60000] [--cap-benign 600000] [--trees 100]
-                                [--threshold 50] [--class-weight none|balanced_subsample] [--perm]
+                                [--threshold 30] [--class-weight none|balanced_subsample] [--perm]
 """
 import argparse
 from pathlib import Path
@@ -36,16 +36,17 @@ DATA_FILE = ROOT / "data" / "processed" / "cicids2017_clean.parquet"
 MODEL_DIR = AI_DIR / "app" / "engine" / "models"
 REPORT_DIR = AI_DIR / "ml" / "reports"
 
-# Les 16 features : doivent rester identiques à feature_extractor.py
-# (la liste est aussi sauvegardée dans le .joblib pour que scorer.py la relise)
+# Les 15 features finales (choisies grâce à experiments.py) :
+# 14 features de flux (sans FIN/RST, inutiles) + Destination Port.
+# La liste est sauvegardée dans le .joblib pour que scorer.py la relise.
 FEATURES = [
     "Flow Duration", "Total Fwd Packets", "Total Backward Packets",
     "Total Length of Fwd Packets", "Total Length of Bwd Packets",
     "Flow Bytes/s", "Flow Packets/s",
-    "SYN Flag Count", "FIN Flag Count", "RST Flag Count", "ACK Flag Count",
+    "SYN Flag Count", "ACK Flag Count",
     "Flow IAT Mean", "Flow IAT Std",
     "Packet Length Mean", "Packet Length Std",
-    "Protocol",
+    "Protocol", "Destination Port",
 ]
 TARGET = "label_family"
 MIN_ROWS = 10  # familles plus rares que ça : exclues (impossible de les évaluer)
@@ -85,7 +86,7 @@ def main() -> None:
     parser.add_argument("--cap", type=int, default=60_000, help="max de lignes par famille d'attaque")
     parser.add_argument("--cap-benign", type=int, default=600_000, help="max de lignes BENIGN")
     parser.add_argument("--trees", type=int, default=100, help="nombre d'arbres")
-    parser.add_argument("--threshold", type=float, default=50.0, help="seuil de score (sous ce seuil = faux positif)")
+    parser.add_argument("--threshold", type=float, default=30.0, help="seuil de score (sous ce seuil = faux positif)")
     parser.add_argument("--class-weight", choices=["none", "balanced_subsample"], default="none")
     parser.add_argument("--perm", action="store_true", help="calcule l'importance par permutation")
     args = parser.parse_args()
