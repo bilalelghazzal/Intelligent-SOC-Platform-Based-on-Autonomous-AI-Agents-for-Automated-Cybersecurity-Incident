@@ -61,8 +61,7 @@ def cap_classes(df: pd.DataFrame, cap: int, cap_benign: int) -> pd.DataFrame:
         limit = cap_benign if family == "BENIGN" else cap
         parts.append(g.sample(min(len(g), limit), random_state=SEED))
     return pd.concat(parts).sample(frac=1, random_state=SEED)
-
-
+    
 def threshold_sweep(score, is_attack_true) -> pd.DataFrame:
     """Précision / rappel de la détection attaque-ou-non pour plusieurs seuils."""
     rows = []
@@ -82,6 +81,7 @@ def threshold_sweep(score, is_attack_true) -> pd.DataFrame:
 
 
 def main() -> None:
+    #arguments de CLI 
     parser = argparse.ArgumentParser(description="Entraînement du modèle d'Engine")
     parser.add_argument("--cap", type=int, default=60_000, help="max de lignes par famille d'attaque")
     parser.add_argument("--cap-benign", type=int, default=600_000, help="max de lignes BENIGN")
@@ -91,9 +91,11 @@ def main() -> None:
     parser.add_argument("--perm", action="store_true", help="calcule l'importance par permutation")
     args = parser.parse_args()
 
+    #lire fichier packets
     print(f"Lecture de {DATA_FILE}")
     df = pd.read_parquet(DATA_FILE, columns=FEATURES + [TARGET])
 
+    #compter les lignes par famille et exclure les familles trop rares.
     counts = df[TARGET].value_counts()
     print("\nRépartition par famille :")
     print(counts.to_string())
