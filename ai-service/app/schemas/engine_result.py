@@ -15,6 +15,6 @@ class EngineResult(BaseModel):
     attackType:str
     probabilities:dict[str,float]
 
-class AnalyseRequest(BaseModel):
+class AnalyzeRequest(BaseModel):
     alert:Alert
-    flow:dict[str,float] # valeur bruite du flux 
+    flow:dict[str,float] # valeur bruite du flux cd 
