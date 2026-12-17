@@ -13,6 +13,8 @@ app.get("/health", (req, res) =>
   }),
 );
 
+app.use("/alerts", require("./routes/alerts.routes"));
+
 const PORT = process.env.PORT || 5000;
 
 connectDB()
