@@ -4,4 +4,17 @@ data/
 ai-service/ml/reports/
 ai-service/ml/__pycache__/
 
+docs/Architecture_Projet.txt
+docs/Projet_SOC_IA_Contexte_Complet.md
+
+ai-service/app/__pycache__/
+__pycache__/
+ai-service/uvicorn
+node_modules/
+package-lock.json
+package.json
+.env
+backend/src/scripts/
+
+
 
