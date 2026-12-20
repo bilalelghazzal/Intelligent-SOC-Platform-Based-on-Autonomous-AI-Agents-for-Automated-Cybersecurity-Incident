@@ -16,5 +16,7 @@ package.json
 .env
 backend/src/scripts/
 
+ai-service/tests/try_llm.py
+
 
 
