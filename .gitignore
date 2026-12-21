@@ -16,7 +16,9 @@ package.json
 .env
 backend/src/scripts/
 
-ai-service/tests/try_llm.py
+ai-service/tests/
+ai-service/chroma_db/
+ai-service/python
 
 
 
