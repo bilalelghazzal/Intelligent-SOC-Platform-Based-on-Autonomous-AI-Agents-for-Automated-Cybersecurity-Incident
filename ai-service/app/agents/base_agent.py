@@ -1,5 +1,9 @@
 from abc import ABC, abstractmethod
-from app.llm.client import llm
+from app.llm.client import llm 
+
+
+#llm is the grop llm from llm/client.py
+#each agent will herite from the base agent
 
 # à concevoir après .......
 class BaseAgent(ABC):
