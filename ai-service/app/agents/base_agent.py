@@ -14,7 +14,7 @@ class BaseAgent(ABC):
             ("human", user_prompt),
         ]
 
-        response = self.llm.invoke(messages)
+        response = self.llm.invoke(messages)  
 
         return response.content
 
