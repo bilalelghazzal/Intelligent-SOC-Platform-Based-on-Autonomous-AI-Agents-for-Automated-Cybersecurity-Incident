@@ -1,0 +1,148 @@
+{
+  "malicious_ips": {
+    "172.16.0.1": {
+      "reputation": "malicious",
+      "threat_types": [
+        "DoS",
+        "DDoS",
+        "PortScan",
+        "BruteForce",
+        "WebAttack",
+        "Heartbleed"
+      ],
+      "source": "Base TI interne SOC (historique CICIDS2017)",
+      "last_seen": "2017-07-07",
+      "confidence": "high",
+      "description": "IP interne source de multiples attaques réseau (DoS, DDoS, PortScan, BruteForce, WebAttack, Heartbleed) sans trafic légitime observé."
+    },
+    "205.174.165.73": {
+      "reputation": "malicious",
+      "threat_types": [
+        "Bot",
+        "Infiltration"
+      ],
+      "source": "Base TI interne SOC (historique CICIDS2017)",
+      "last_seen": "2017-07-07",
+      "confidence": "high",
+      "description": "Serveur externe associé à des communications Botnet (port 8080) et d'infiltration (port 444)."
+    }
+  },
+  "ports_services": {
+    "20": {
+      "service": "FTP-Data",
+      "risk_note": "Transfert de fichiers FTP en clair."
+    },
+    "21": {
+      "service": "FTP",
+      "risk_note": "Authentification en clair, cible fréquente de brute force (FTP-Patator)."
+    },
+    "22": {
+      "service": "SSH",
+      "risk_note": "Administration distante, cible fréquente de brute force (SSH-Patator)."
+    },
+    "23": {
+      "service": "Telnet",
+      "risk_note": "Administration distante non chiffrée, protocole obsolète à risque élevé."
+    },
+    "25": {
+      "service": "SMTP",
+      "risk_note": "Relais de messagerie, vecteur possible de spam ou phishing."
+    },
+    "53": {
+      "service": "DNS",
+      "risk_note": "Résolution de noms, surveiller tunneling DNS, amplification ou scan."
+    },
+    "80": {
+      "service": "HTTP",
+      "risk_note": "Service web non chiffré, cible fréquente de DoS, DDoS et attaques web (SQLi, XSS, brute force)."
+    },
+    "88": {
+      "service": "Kerberos",
+      "risk_note": "Authentification Active Directory, sensible aux attaques sur identifiants."
+    },
+    "110": {
+      "service": "POP3",
+      "risk_note": "Récupération de messagerie en clair."
+    },
+    "119": {
+      "service": "NNTP",
+      "risk_note": "Protocole de groupes de discussion, inhabituel en réseau d'entreprise moderne."
+    },
+    "135": {
+      "service": "MS-RPC",
+      "risk_note": "Service Windows utilisé pour l'administration et parfois le mouvement latéral."
+    },
+    "139": {
+      "service": "NetBIOS-SSN",
+      "risk_note": "Partage réseau Windows ancien, exposé aux mouvements latéraux."
+    },
+    "143": {
+      "service": "IMAP",
+      "risk_note": "Accès messagerie en clair."
+    },
+    "389": {
+      "service": "LDAP",
+      "risk_note": "Accès annuaire non chiffré."
+    },
+    "443": {
+      "service": "HTTPS",
+      "risk_note": "Service web chiffré, trafic applicatif standard."
+    },
+    "444": {
+      "service": "Non standard (C2 / reverse shell / tunnel)",
+      "risk_note": "Port inhabituel fréquemment utilisé pour des communications C2, infiltrations ou exploitations (ex. Heartbleed)."
+    },
+    "445": {
+      "service": "SMB",
+      "risk_note": "Partage de fichiers Windows, vecteur critique de propagation et mouvement latéral."
+    },
+    "548": {
+      "service": "AFP",
+      "risk_note": "Partage de fichiers Apple Filing Protocol."
+    },
+    "636": {
+      "service": "LDAPS",
+      "risk_note": "Accès annuaire chiffré."
+    },
+    "990": {
+      "service": "FTPS",
+      "risk_note": "Transfert de fichiers FTP chiffré."
+    },
+    "993": {
+      "service": "IMAPS",
+      "risk_note": "Accès messagerie chiffré."
+    },
+    "995": {
+      "service": "POP3S",
+      "risk_note": "Récupération de messagerie chiffrée."
+    },
+    "1433": {
+      "service": "MSSQL",
+      "risk_note": "Base de données Microsoft SQL Server, cible sensible."
+    },
+    "3306": {
+      "service": "MySQL",
+      "risk_note": "Base de données MySQL/MariaDB, ne doit pas être exposée sans restriction."
+    },
+    "3389": {
+      "service": "RDP",
+      "risk_note": "Bureau à distance Windows, cible très fréquente de brute force et d'intrusion."
+    },
+    "5353": {
+      "service": "mDNS",
+      "risk_note": "Découverte de services en réseau local (multicast)."
+    },
+    "5432": {
+      "service": "PostgreSQL",
+      "risk_note": "Base de données PostgreSQL, cible sensible."
+    },
+    "8080": {
+      "service": "HTTP-Alt / Proxy",
+      "risk_note": "Port web alternatif ou proxy, fréquemment utilisé par des botnets/C2."
+    },
+    "8443": {
+      "service": "HTTPS-Alt",
+      "risk_note": "Interface web chiffrée alternative (souvent console d'administration)."
+    }
+  }
+}
