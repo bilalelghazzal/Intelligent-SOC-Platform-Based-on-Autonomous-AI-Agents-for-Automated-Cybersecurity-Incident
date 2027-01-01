@@ -1,12 +1,8 @@
-from pathlib import Path
 import chromadb
 
-# DIRs
-BASE_DIR = Path(__file__).resolve().parents[2]  # dossier ai-service
-PLAYBOOKS_DIR = BASE_DIR / "app" / "playbooks"
-CHROMA_DIR = BASE_DIR / "chroma_db"
+from app.core.config import CHROMA_PATH, PLAYBOOKS_DIR
 
-client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+client = chromadb.PersistentClient(path=str(CHROMA_PATH))
 collection = client.get_or_create_collection("playbooks")
 
 
