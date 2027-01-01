@@ -1,10 +1,10 @@
-from pathlib import Path
-
 import joblib
+
+from app.core.config import MODEL_PATH
 
 from .feature_extractor import FEATURES
 
-model = joblib.load(Path(__file__).parent / "models" / "rf_model.joblib")["model"]
+model = joblib.load(MODEL_PATH)["model"]
 
 
 def calculate_score(features: dict) -> dict:
